@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرد على شبهة ظلم الإسلام للمرأة في الميراث</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo, Tajawal & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#064e3b',
+                        emeraldMid: '#0f5c47',
+                        goldAccent: '#b8860b',
+                        goldLight: '#f5e6c4',
+                        parchment: '#faf7f2',
+                        cardBg: '#ffffff',
+                        crimsonSoft: '#991b1b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Typography & Editorial Poster Canvas */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #faf7f2;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Editorial Card Elevation */
+        .editorial-card {
+            background: #ffffff;
+            border: 1px solid #e7dfd0;
+            box-shadow: 0 4px 20px -6px rgba(6, 78, 59, 0.07);
+            transition: all 0.25s ease;
+        }
+
+        .editorial-card:hover {
+            box-shadow: 0 10px 26px -8px rgba(6, 78, 59, 0.13);
+        }
+
+        /* Sticky Glass Control Bar */
+        .glass-toolbar {
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e7dfd0;
+        }
+
+        /* Peer-to-Peer Highlight Mode */
+        body.peer-highlight-active [data-peer="false"] {
+            opacity: 0.34;
+            filter: grayscale(35%);
+            transform: scale(0.99);
+        }
+
+        body.peer-highlight-active [data-peer="true"] {
+            border-color: #b8860b !important;
+            box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.4), 0 12px 28px -8px rgba(184, 134, 11, 0.25) !important;
+            position: relative;
+        }
+
+        .peer-badge {
+            display: none;
+        }
+
+        body.peer-highlight-active [data-peer="true"] .peer-badge {
+            display: inline-flex;
+        }
+
+        /* Smooth Bar Width Transitions */
+        .chart-bar-fill {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Active Filter Pill */
+        .filter-pill.active {
+            background-color: #064e3b;
+            color: #ffffff;
+            border-color: #064e3b;
+            box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22);
+        }
+
+        .poster-section.hidden-by-filter {
+            display: none !important;
+        }
+
+        /* Print / A4 PDF Stylesheet */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            html, body {
+                background-color: #faf7f2 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .poster-wrapper {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .editorial-card,
+            .print-avoid-break {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                box-shadow: none !important;
+            }
+            .poster-section {
+                display: block !important;
+                margin-bottom: 18px !important;
+            }
+            body.peer-highlight-active [data-peer="false"] {
+                opacity: 1 !important;
+                filter: none !important;
+            }
+            .hero-card {
+                border-radius: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-parchment min-h-screen text-right">
+
+    <!-- ==================== STICKY INTERACTIVE CONTROL BAR (HIDDEN IN PRINT) ==================== -->
+    <nav class="no-print sticky top-0 z-50 glass-toolbar py-3 px-4">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Section Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" role="group" aria-label="تصفية الأقسام">
+                <button data-filter="all" class="filter-pill active font-heading text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border border-[#e7dfd0] bg-white text-emeraldDeep hover:border-emeraldMid transition cursor-pointer">
+                    الكل
+                </button>
+                <button data-filter="sec-diff" class="filter-pill font-heading text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border border-[#e7dfd0] bg-white text-emeraldDeep hover:border-emeraldMid transition cursor-pointer">
+                    الحالات الـ 6 (الضعف)
+                </button>
+                <button data-filter="sec-equal" class="filter-pill font-heading text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border border-[#e7dfd0] bg-white text-emeraldDeep hover:border-emeraldMid transition cursor-pointer">
+                    حالات التساوي
+                </button>
+                <button data-filter="sec-more" class="filter-pill font-heading text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border border-[#e7dfd0] bg-white text-amber-900 hover:border-goldAccent transition cursor-pointer">
+                    أكثر من الرجل
+                </button>
+                <button data-filter="sec-blocked" class="filter-pill font-heading text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border border-[#e7dfd0] bg-white text-crimsonSoft hover:border-crimsonSoft transition cursor-pointer">
+                    ترث ويُحجب الرجل
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button id="togglePeerBtn" type="button" aria-pressed="false"
+                    class="font-heading inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-full border border-goldAccent bg-goldLight text-amber-950 hover:bg-goldAccent hover:text-white transition cursor-pointer">
+                    <!-- Sparkle SVG -->
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+                    </svg>
+                    <span>إبراز حالات «النظير بالنظير»</span>
+                </button>
+
+                <button id="printBtn" type="button" onclick="window.print()"
+                    class="font-heading inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold px-4 py-2 rounded-full bg-emeraldDeep text-white hover:bg-emeraldMid transition shadow-sm cursor-pointer">
+                    <!-- Print SVG -->
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    <span class="hidden sm:inline">طباعة / حفظ PDF</span>
+                    <span class="sm:hidden">PDF</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN POSTER WRAPPER ==================== -->
+    <main class="poster-wrapper max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-9">
+
+        <!-- ==================== 1. HERO HEADER (EXACT STRUCTURE) ==================== -->
+        <header class="hero-card relative overflow-hidden rounded-3xl bg-emeraldDeep text-white p-7 sm:p-11 lg:p-14 shadow-xl print-avoid-break"
+            style="background: linear-gradient(135deg, #04392b 0%, #064e3b 55%, #0f5c47 100%);">
+            <!-- Subtle Islamic Geometric SVG Pattern -->
+            <svg class="absolute inset-0 w-full h-full opacity-[0.07] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="islamic-lattice" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#f5e6c4" stroke-width="1"/>
+                        <path d="M0 0 L60 60 M60 0 L0 60" fill="none" stroke="#b8860b" stroke-width="0.6"/>
+                        <circle cx="30" cy="30" r="9" fill="none" stroke="#ffffff" stroke-width="0.7"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#islamic-lattice)"/>
+            </svg>
+
+            <!-- Antique Gold Top Accent Border -->
+            <div class="absolute top-0 left-0 right-0 h-1.5" style="background: linear-gradient(90deg, #b8860b, #f5e6c4, #b8860b);"></div>
+
+            <div class="relative z-10 flex flex-col items-center text-center">
+                <!-- 1. Small Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-goldLight/50 bg-white/10 backdrop-blur-sm text-goldLight text-xs sm:text-sm font-heading font-bold mb-5">
+                    <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v18M3 7h18M6 7l-3 7h6l-3-7zm12 0l-3 7h6l-3-7z"/>
+                    </svg>
+                    <span>خريطة بصرية موثقة</span>
+                </div>
+
+                <!-- 2. Main Title -->
+                <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight mb-4 max-w-4xl">
+                    الرد على شبهة ظلم الإسلام للمرأة في الميراث
+                </h1>
+
+                <!-- 3. Subtitle -->
+                <p class="max-w-3xl text-emerald-50/95 text-base sm:text-lg lg:text-xl font-medium leading-relaxed">
+                    تفنيد دعوى أن الذكر يرث ضعف الأنثى في كل الحالات
+                </p>
+
+                <!-- 4. Thin Horizontal Gold Divider with Geometric Diamond -->
+                <div class="flex items-center justify-center gap-3 w-full max-w-md my-6" aria-hidden="true">
+                    <span class="flex-1 h-px" style="background: linear-gradient(90deg, transparent, #f5e6c4, #b8860b);"></span>
+                    <span class="w-2.5 h-2.5 rotate-45 border border-goldLight bg-goldAccent/70 inline-block"></span>
+                    <span class="flex-1 h-px" style="background: linear-gradient(90deg, #b8860b, #f5e6c4, transparent);"></span>
+                </div>
+
+                <!-- 5. Lecturer Card -->
+                <div class="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 rounded-2xl border border-goldLight/45 bg-emeraldDeep/80 backdrop-blur-sm shadow-sm text-sm sm:text-base font-heading font-bold text-goldLight">
+                    <svg class="w-4 h-4 shrink-0 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/>
+                    </svg>
+                    <span>د. جعفر بن محمد المسير — باحث وأكاديمي أزهري مصري</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== QUICK STATS STRIP ==================== -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 print-avoid-break" aria-label="ملخص الأرقام">
+            <div class="editorial-card rounded-2xl p-4 sm:p-5 text-center border-t-4 border-t-emeraldDeep">
+                <div class="font-heading text-2xl sm:text-3xl font-black text-emeraldDeep tabular-nums mb-1">6 حالات</div>
+                <div class="text-xs sm:text-sm font-medium text-gray-600">حالات التفاضل بالضعف فقط</div>
+            </div>
+            <div class="editorial-card rounded-2xl p-4 sm:p-5 text-center border-t-4 border-t-emeraldMid">
+                <div class="font-heading text-2xl sm:text-3xl font-black text-emeraldMid tabular-nums mb-1">10 حالات مسرودة</div>
+                <div class="text-xs sm:text-sm font-medium text-gray-600">من «أكثر من 20» للتساوي وفق النص</div>
+            </div>
+            <div class="editorial-card rounded-2xl p-4 sm:p-5 text-center border-t-4 border-t-goldAccent">
+                <div class="font-heading text-2xl sm:text-3xl font-black text-goldAccent tabular-nums mb-1">5 نماذج</div>
+                <div class="text-xs sm:text-sm font-medium text-gray-600">ترث فيها المرأة أكثر من الرجل</div>
+            </div>
+            <div class="editorial-card rounded-2xl p-4 sm:p-5 text-center border-t-4 border-t-crimsonSoft">
+                <div class="font-heading text-2xl sm:text-3xl font-black text-crimsonSoft tabular-nums mb-1">4 حالات</div>
+                <div class="text-xs sm:text-sm font-medium text-gray-600">ترث فيها المرأة ويُحجب نظيرها الذكر</div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 1: 6 DIFFERENTIAL CASES ==================== -->
+        <section id="sec-diff" class="poster-section space-y-5">
+            <div class="flex flex-wrap items-center gap-3 border-b-2 border-emeraldDeep/20 pb-3">
+                <div class="w-11 h-11 rounded-2xl bg-emeraldDeep text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <!-- Balance Scale SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v18"/>
+                        <path d="M5 7h14"/>
+                        <path d="M5 7l-2.5 6h5L5 7z"/>
+                        <path d="M19 7l-2.5 6h5L19 7z"/>
+                        <path d="M8 21h8"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block font-heading text-[11px] font-extrabold text-emeraldDeep bg-emerald-50 border border-emeraldDeep/15 px-2.5 py-0.5 rounded-full mb-1">المطلب الأول</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-black text-emeraldDeep">الحالات المحصورة التي يرث فيها الذكر ضعف الأنثى (6 حالات فقط)</h2>
+                </div>
+            </div>
+
+            <!-- 6 Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 border-r-4 border-r-emeraldDeep print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="font-amiri text-2xl font-bold text-emeraldDeep/45 leading-none tabular-nums">٠١</span>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emeraldDeep px-2.5 py-0.5 rounded-full">2 : 1</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">الابن مع البنت</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">في نفس الدرجة والصلب.</p>
+                </article>
+
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 border-r-4 border-r-emeraldDeep print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="font-amiri text-2xl font-bold text-emeraldDeep/45 leading-none tabular-nums">٠٢</span>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emeraldDeep px-2.5 py-0.5 rounded-full">2 : 1</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">ابن الابن مع بنت الابن</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">عند التساوي والتعصيب.</p>
+                </article>
+
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 border-r-4 border-r-emeraldDeep print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="font-amiri text-2xl font-bold text-emeraldDeep/45 leading-none tabular-nums">٠٣</span>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emeraldDeep px-2.5 py-0.5 rounded-full">2 : 1</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">الأخ الشقيق مع الأخت الشقيقة</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">تعصيباً بالغير.</p>
+                </article>
+
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 border-r-4 border-r-emeraldDeep print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="font-amiri text-2xl font-bold text-emeraldDeep/45 leading-none tabular-nums">٠٤</span>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emeraldDeep px-2.5 py-0.5 rounded-full">2 : 1</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">الأخ لأب مع الأخت لأب</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">تعصيباً بالغير.</p>
+                </article>
+
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 border-r-4 border-r-emeraldDeep print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="font-amiri text-2xl font-bold text-emeraldDeep/45 leading-none tabular-nums">٠٥</span>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emeraldDeep px-2.5 py-0.5 rounded-full">الثلثان / الثلث</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">الأب والأم عند عدم وجود أولاد ولا زوجين</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">تأخذ الأم الثلث ويأخذ الأب الثلثين تعصيباً.</p>
+                </article>
+
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 border-r-4 border-r-emeraldDeep print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="font-amiri text-2xl font-bold text-emeraldDeep/45 leading-none tabular-nums">٠٦</span>
+                        <span class="text-[11px] font-bold bg-emerald-50 text-emeraldDeep px-2.5 py-0.5 rounded-full">1/2 : 1/4 أو 1/4 : 1/8</span>
+                    </div>
+                    <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">الزوج مع الزوجة</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">الزوج النصف أو الربع، والزوجة الربع أو الثمن حسب وجود الفرع الوارث.</p>
+                </article>
+            </div>
+
+            <!-- Rationale Callout Box -->
+            <div data-peer="false" class="editorial-card rounded-2xl overflow-hidden border border-goldAccent/35 print-avoid-break">
+                <div class="bg-emeraldDeep text-white px-5 py-3 flex items-center gap-2.5">
+                    <svg class="w-5 h-5 text-goldLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <h3 class="font-heading text-sm sm:text-base font-extrabold">التعليل الفقهي والتزكوي: مبدأ «الغرم بالغنم»</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#e7dfd0]">
+                    <div class="p-5 bg-parchment/70">
+                        <h4 class="font-heading font-extrabold text-emeraldDeep text-base mb-2 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emeraldDeep inline-block"></span>
+                            الرجل (المكلّف بالإنفاق)
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            دفع المهر، تأسيس بيت الزوجية، الإنفاق الكامل المستمر على الزوجة والأولاد والوالدين والإخوة عند الحاجة، ودفع الدية في العاقلة.
+                        </p>
+                    </div>
+                    <div class="p-5 bg-goldLight/30">
+                        <h4 class="font-heading font-extrabold text-amber-950 text-base mb-2 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-goldAccent inline-block"></span>
+                            المرأة (ذمة مالية مستقلة مطلقاً)
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            نصيبها مال خالص لا تُكلّف بدفع درهم واحد منه على نفقة نفسها أو بيتها أو أولادها أو زوجها؛ نفقتها واجبة على زوجها أو أبيها أو إخوتها.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: 10 EQUALITY CASES ==================== -->
+        <section id="sec-equal" class="poster-section space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-3 border-b-2 border-emeraldMid/25 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-emeraldMid text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <!-- Equality Bars SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <line x1="5" y1="9" x2="19" y2="9"/>
+                            <line x1="5" y1="15" x2="19" y2="15"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="inline-block font-heading text-[11px] font-extrabold text-emeraldMid bg-emerald-50 border border-emeraldMid/20 px-2.5 py-0.5 rounded-full mb-1">المطلب الثاني</span>
+                        <h2 class="font-heading text-xl sm:text-2xl font-black text-emeraldDeep">الحالات التي تتساوى فيها المرأة مع الرجل (10 حالات مسرودة)</h2>
+                    </div>
+                </div>
+                <div class="text-xs font-bold text-amber-950 bg-goldLight border border-goldAccent/40 px-3 py-1.5 rounded-xl">
+                    يذكر التفريغ أن الاستقراء يكشف عن أكثر من 20 حالة للتساوي، ويسرد منها 10 حالات بالتحديد.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 1 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">1</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <h3 class="font-heading font-extrabold text-gray-900">الإخوة لأم</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-2">يشترك الأخ لأم والأخت لأم في الثلث بالسوية دون تفاضل، وعند الانفراد لكل منهما السدس كاملاً.</p>
+                        <p class="font-amiri text-base sm:text-lg text-emeraldDeep bg-parchment border border-[#e7dfd0] rounded-xl px-3 py-2 text-center leading-relaxed">
+                            ﴿فَإِن كَانُوا أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ﴾ <span class="text-xs font-tajawal text-gray-600">[النساء: 12]</span>
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 2 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">2</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">الأب والأم مع الابن المذكر</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">لكل منهما السدس (1/6) فرضاً دون زيادة.</p>
+                    </div>
+                </article>
+
+                <!-- 3 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">3</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">الأب والأم مع بنتين</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">للبنتين الثلثان، وللأم السدس، وللأب السدس فرضاً ولا يتبقى شيء.</p>
+                    </div>
+                </article>
+
+                <!-- 4 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">4</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">الجد والجدة مع الفرع الوارث المذكر</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">لكل منهما السدس فرضاً عند وجود ابن أو ابن ابن.</p>
+                    </div>
+                </article>
+
+                <!-- 5 -->
+                <article data-peer="false" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">5</div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-heading font-extrabold text-gray-900 mb-1">المسألة المشتركة</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">في قضاء عمر بن الخطاب رضي الله عنه، يتساوى الإخوة الأشقاء الذكور والإناث مع الإخوة لأم في الثلث بالسوية.</p>
+                    </div>
+                </article>
+
+                <!-- 6 -->
+                <article data-peer="false" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">6</div>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-heading font-extrabold text-gray-900 mb-1">تساوي الأخت لأم مع الأخ الشقيق</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">في مسألة (زوج، أم، أخت لأم، أخ شقيق)؛ الزوج النصف، الأم السدس، الأخت لأم السدس، والأخ الشقيق الباقي وهو السدس.</p>
+                    </div>
+                </article>
+
+                <!-- 7 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">7</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">انفراد البنت الواحدة مقابل انفراد الابن</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">الابن يحوز التركة كلها تعصيباً، والبنت تأخذ النصف فرضاً والباقي رداً فتحوز التركة كلها بالتساوي.</p>
+                    </div>
+                </article>
+
+                <!-- 8 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">8</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">انفراد متعدد البنات مقابل متعدد الأبناء</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">5 أبناء يأخذون المال كله، و5 بنات يأخذن الثلثين فرضاً والباقي رداً فيحزن المال كله بالتساوي.</p>
+                    </div>
+                </article>
+
+                <!-- 9 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">9</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">العصبة مع الغير (الأخت الشقيقة مقابل الأخ الشقيق)</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">في مسألة (زوجة، بنت، أخ شقيق) يأخذ الأخ الباقي بعد الثمن والنصف؛ ولو استُبدل بأخت شقيقة لأخذت الباقي تعصيباً مع الغير بالتساوي.</p>
+                    </div>
+                </article>
+
+                <!-- 10 (peer) -->
+                <article data-peer="true" class="editorial-card rounded-2xl p-4 sm:p-5 flex gap-4 items-start print-avoid-break">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emeraldDeep font-heading font-black flex items-center justify-center shrink-0 tabular-nums">10</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-heading font-extrabold text-gray-900">انفراد ذوي الأرحام</h3>
+                            <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">الخال يأخذ المال كله عند الانفراد، والخالة تأخذ المال كله عند الانفراد.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: 5 MODELS WHERE WOMEN INHERIT MORE ==================== -->
+        <section id="sec-more" class="poster-section space-y-5">
+            <div class="flex flex-wrap items-center gap-3 border-b-2 border-goldAccent/35 pb-3">
+                <div class="w-11 h-11 rounded-2xl bg-goldAccent text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <!-- Ascending Arrows SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        <polyline points="17 6 23 6 23 12"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block font-heading text-[11px] font-extrabold text-amber-950 bg-goldLight px-2.5 py-0.5 rounded-full mb-1">المطلب الثالث</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-black text-emeraldDeep">الحالات التي ترث فيها المرأة أكثر من الرجل (5 نماذج مع مخططات بيانية نسبية)</h2>
+                </div>
+            </div>
+
+            <!-- MODEL 1: Featured Interactive Bar Chart Card -->
+            <article data-peer="false" class="editorial-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-goldAccent print-avoid-break">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <span class="font-heading text-xs font-extrabold text-goldAccent">النموذج الأول — تفاعلي</span>
+                        <h3 class="font-heading text-lg sm:text-xl font-black text-gray-900 mt-0.5">(زوجة، أخت شقيقة، أخت لأم، إخوة لأب)</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-0.5 tabular-nums">تركة افتراضية: <strong class="text-emeraldDeep">240,000</strong></p>
+                    </div>
+                    <!-- Segmented Switcher Buttons -->
+                    <div class="no-print inline-flex items-center p-1 rounded-full bg-parchment border border-[#e7dfd0] gap-1" role="tablist" aria-label="عدد الإخوة لأب">
+                        <button type="button" data-m1="1" class="m1-btn active font-heading px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emeraldDeep text-white transition cursor-pointer">1 أخ لأب</button>
+                        <button type="button" data-m1="3" class="m1-btn font-heading px-3.5 py-1.5 rounded-full text-xs font-extrabold text-gray-700 hover:bg-white transition cursor-pointer">3 إخوة لأب</button>
+                        <button type="button" data-m1="5" class="m1-btn font-heading px-3.5 py-1.5 rounded-full text-xs font-extrabold text-gray-700 hover:bg-white transition cursor-pointer">5 إخوة لأب</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Ratio Badge -->
+                <div id="m1-badge" class="mb-4 text-xs sm:text-sm font-heading font-extrabold text-amber-950 bg-goldLight border border-goldAccent/40 rounded-xl px-4 py-2 text-center"></div>
+
+                <!-- Dynamic Bars Container -->
+                <div id="m1-bars" class="space-y-4"></div>
+            </article>
+
+            <!-- MODELS 2–5 (2x2 Grid) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- MODEL 2 -->
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <div>
+                            <span class="font-heading text-xs font-extrabold text-goldAccent">النموذج الثاني</span>
+                            <h3 class="font-heading text-base sm:text-lg font-black text-gray-900">(أختان شقيقتان، أخت لأم، أخوان لأب)</h3>
+                        </div>
+                        <span class="text-xs font-bold bg-parchment border border-[#e7dfd0] px-2.5 py-1 rounded-lg tabular-nums shrink-0">480,000</span>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm mb-3">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-emeraldDeep">الشقيقتان (160,000 لكل أخت)</span>
+                                <span class="tabular-nums text-emeraldDeep">320,000 (66.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-emeraldDeep rounded-full" style="width: 66.7%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-amber-900">الأخت لأم</span>
+                                <span class="tabular-nums text-amber-900">80,000 (16.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-goldAccent rounded-full" style="width: 16.7%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-gray-700">الأخوان لأب (40,000 لكل أخ)</span>
+                                <span class="tabular-nums text-gray-700">80,000 (16.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-600 rounded-full" style="width: 16.7%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-amber-950 bg-goldLight/60 rounded-xl px-3 py-2 text-center">الأخت لأم أخذت ضعف نصيب الأخ لأب الذكر</div>
+                </article>
+
+                <!-- MODEL 3 -->
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <div>
+                            <span class="font-heading text-xs font-extrabold text-goldAccent">النموذج الثالث</span>
+                            <h3 class="font-heading text-base sm:text-lg font-black text-gray-900">(زوجة، بنتان، 6 إخوة أشقاء)</h3>
+                        </div>
+                        <span class="text-xs font-bold bg-parchment border border-[#e7dfd0] px-2.5 py-1 rounded-lg tabular-nums shrink-0">720,000</span>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm mb-3">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-emeraldDeep">البنتان (240,000 لكل بنت)</span>
+                                <span class="tabular-nums text-emeraldDeep">480,000 (66.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-emeraldDeep rounded-full" style="width: 66.7%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-gray-700">الإخوة الستة (25,000 لكل أخ)</span>
+                                <span class="tabular-nums text-gray-700">150,000 (20.8%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-600 rounded-full" style="width: 20.8%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-amber-900">الزوجة</span>
+                                <span class="tabular-nums text-amber-900">90,000 (12.5%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-goldAccent rounded-full" style="width: 12.5%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-amber-950 bg-goldLight/60 rounded-xl px-3 py-2 text-center">البنت الواحدة أخذت نحو 10 أضعاف الأخ الشقيق</div>
+                </article>
+
+                <!-- MODEL 4 -->
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 print-avoid-break">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <div>
+                            <span class="font-heading text-xs font-extrabold text-goldAccent">النموذج الرابع</span>
+                            <h3 class="font-heading text-base sm:text-lg font-black text-gray-900">(بنتان، أم، أب/جد)</h3>
+                        </div>
+                        <span class="text-xs font-bold bg-parchment border border-[#e7dfd0] px-2.5 py-1 rounded-lg tabular-nums shrink-0">600,000</span>
+                    </div>
+                    <div class="space-y-3 text-xs sm:text-sm mb-3">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-emeraldDeep">البنتان (200,000 لكل بنت)</span>
+                                <span class="tabular-nums text-emeraldDeep">400,000 (66.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-emeraldDeep rounded-full" style="width: 66.7%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-amber-900">الأم</span>
+                                <span class="tabular-nums text-amber-900">100,000 (16.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-goldAccent rounded-full" style="width: 16.7%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-gray-700">الأب</span>
+                                <span class="tabular-nums text-gray-700">100,000 (16.7%)</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-600 rounded-full" style="width: 16.7%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-amber-950 bg-goldLight/60 rounded-xl px-3 py-2 text-center">مجموع البنتين = 4 أضعاف نصيب الأب (ونصيب البنت الواحدة = ضعفه)</div>
+                </article>
+
+                <!-- MODEL 5 -->
+                <article data-peer="false" class="editorial-card rounded-2xl p-5 flex flex-col justify-between print-avoid-break">
+                    <div class="mb-4">
+                        <span class="font-heading text-xs font-extrabold text-goldAccent">النموذج الخامس</span>
+                        <h3 class="font-heading text-base sm:text-lg font-black text-gray-900">ذوو الأرحام: عمة وخال</h3>
+                    </div>
+                    <div class="space-y-4 text-xs sm:text-sm my-auto mb-3">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-emeraldDeep">العمة (جهة الأب)</span>
+                                <span class="tabular-nums text-emeraldDeep">2/3 (66.7%)</span>
+                            </div>
+                            <div class="w-full h-4 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-emeraldDeep rounded-full" style="width: 66.7%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1">
+                                <span class="text-gray-700">الخال (جهة الأم)</span>
+                                <span class="tabular-nums text-gray-700">1/3 (33.3%)</span>
+                            </div>
+                            <div class="w-full h-4 bg-parchment rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-600 rounded-full" style="width: 33.3%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-bold text-amber-950 bg-goldLight/60 rounded-xl px-3 py-2 text-center">الأنثى أخذت ضعف الذكر باتفاق القائلين بالتنزيل والقرابة</div>
+                </article>
+            </div>
+
+            <!-- Discreet Methodological Footnote -->
+            <p class="text-xs text-gray-600 bg-white border border-[#e7dfd0] rounded-xl px-4 py-2.5">
+                <strong class="text-emeraldDeep">ملاحظة منهجية:</strong> في النماذج (1–4) يختلف الورثة في الدرجة أو نوع القرابة؛ ولذا تُقدَّم حالات (النظير بالنظير) في الرد المباشر.
+            </p>
+        </section>
+
+        <!-- ==================== SECTION 4: 4 BLOCKED MALE VS INHERITING FEMALE ==================== -->
+        <section id="sec-blocked" class="poster-section space-y-5">
+            <div class="flex flex-wrap items-center gap-3 border-b-2 border-crimsonSoft/25 pb-3">
+                <div class="w-11 h-11 rounded-2xl bg-crimsonSoft text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <!-- Contrast Check/X SVG -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9.5 9.5 5 5m0-5-5 5"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block font-heading text-[11px] font-extrabold text-amber-950 bg-goldLight border border-goldAccent/40 px-2.5 py-0.5 rounded-full mb-1">
+                        المطلب الرابع — جميعها حالات «النظير بالنظير»
+                    </span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-black text-emeraldDeep">حالات ترث فيها المرأة ويُحجب الرجل نظيرها (4 حالات)</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 1 -->
+                <article data-peer="true" class="editorial-card rounded-2xl overflow-hidden border-2 border-[#e7dfd0] print-avoid-break">
+                    <div class="bg-parchment px-5 py-3 border-b border-[#e7dfd0] flex items-center justify-between gap-2">
+                        <h3 class="font-heading font-black text-gray-900 text-base">1. الجدة لأم مقابل الجد لأم</h3>
+                        <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                    </div>
+                    <div class="grid grid-cols-2 divide-x divide-x-reverse divide-[#e7dfd0]">
+                        <div class="p-4 bg-emerald-50/75">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-emeraldDeep mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>الأنثى ترث ✓</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">الجدة لأم (أم الأم ولو علت) ترث <strong class="text-emeraldDeep tabular-nums">السدس (1/6)</strong> بالإجماع.</p>
+                        </div>
+                        <div class="p-4 bg-red-50/70">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-crimsonSoft mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>الذكر النظير يسقط ✗</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">الجد لأم (أب الأم) جد رحمي/فاسد <strong class="text-crimsonSoft">محجوب بالكلية (صفر)</strong>.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2 -->
+                <article data-peer="true" class="editorial-card rounded-2xl overflow-hidden border-2 border-[#e7dfd0] print-avoid-break">
+                    <div class="bg-parchment px-5 py-3 border-b border-[#e7dfd0] flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-black text-gray-900 text-base">2. بنت الابن مقابل ابن الابن</h3>
+                            <p class="text-[11px] text-gray-600 tabular-nums">(بنت، بنت ابن، زوج، أب، أم — 450,000)</p>
+                        </div>
+                        <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                    </div>
+                    <div class="grid grid-cols-2 divide-x divide-x-reverse divide-[#e7dfd0]">
+                        <div class="p-4 bg-emerald-50/75">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-emeraldDeep mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>الأنثى ترث ✓</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">تعول إلى 15 وتأخذ بنت الابن السدس تكملة للثلثين (<strong class="text-emeraldDeep tabular-nums">60,000</strong>).</p>
+                        </div>
+                        <div class="p-4 bg-red-50/70">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-crimsonSoft mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>الذكر النظير يسقط ✗</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">باستبدالها بـ (ابن ابن): مجموع الفروض 13 تستغرق التركة، ويسقط (<strong class="text-crimsonSoft tabular-nums">0 درهم</strong>).</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3 -->
+                <article data-peer="true" class="editorial-card rounded-2xl overflow-hidden border-2 border-[#e7dfd0] print-avoid-break">
+                    <div class="bg-parchment px-5 py-3 border-b border-[#e7dfd0] flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-black text-gray-900 text-base">3. الأخت لأب مقابل الأخ لأب</h3>
+                            <p class="text-[11px] text-gray-600">مسألة (أخت شقيقة، أخت لأب، زوج)</p>
+                        </div>
+                        <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                    </div>
+                    <div class="grid grid-cols-2 divide-x divide-x-reverse divide-[#e7dfd0]">
+                        <div class="p-4 bg-emerald-50/75">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-emeraldDeep mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>الأنثى ترث ✓</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">تعول إلى 7 وترث الأخت لأب السدس تكملة للثلثين (<strong class="text-emeraldDeep tabular-nums">1/7</strong>).</p>
+                        </div>
+                        <div class="p-4 bg-red-50/70">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-crimsonSoft mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>الذكر النظير يسقط ✗</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">باستبدالها بـ (أخ لأب): الشقيقة النصف والزوج النصف، وتستغرق التركة ويسقط (<strong class="text-crimsonSoft tabular-nums">0 درهم</strong>).</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4 -->
+                <article data-peer="true" class="editorial-card rounded-2xl overflow-hidden border-2 border-[#e7dfd0] print-avoid-break">
+                    <div class="bg-parchment px-5 py-3 border-b border-[#e7dfd0] flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-heading font-black text-gray-900 text-base">4. المسألة الأكدرية</h3>
+                            <p class="text-[11px] text-gray-600 tabular-nums">(زوج، أم، جد، أخت شقيقة/لأب — 270,000)</p>
+                        </div>
+                        <span class="peer-badge items-center gap-1 text-[10px] font-heading font-extrabold bg-goldAccent text-white px-2.5 py-0.5 rounded-full">النظير بالنظير</span>
+                    </div>
+                    <div class="grid grid-cols-2 divide-x divide-x-reverse divide-[#e7dfd0]">
+                        <div class="p-4 bg-emerald-50/75">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-emeraldDeep mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>الأنثى ترث ✓</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">يُفرض للأخت النصف ثم تعول وتعود للمقاسمة فتأخذ <strong class="text-emeraldDeep tabular-nums">40,000 (4/27)</strong>.</p>
+                        </div>
+                        <div class="p-4 bg-red-50/70">
+                            <div class="inline-flex items-center gap-1 text-xs font-heading font-extrabold text-crimsonSoft mb-1">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                <span>الذكر النظير يسقط ✗</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">باستبدالها بـ (أخ شقيق أو لأب) مع (زوج، أم، جد): يسقط الأخ الذكر فوراً ويُحجب (<strong class="text-crimsonSoft tabular-nums">0 درهم</strong>).</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="editorial-card rounded-2xl p-5 bg-white border-t-4 border-t-emeraldDeep text-center space-y-1.5 print-avoid-break">
+            <p class="text-sm font-heading font-bold text-emeraldDeep">
+                المرجع المعتمد: تفريغ المحاضرة السادسة عشر — فقه المواريث (دون أي مراجع خارجية)
+            </p>
+            <p class="text-xs sm:text-sm text-gray-600 font-medium">
+                إعداد خريطة بصرية: د. جعفر بن محمد المسير
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- ==================== INTERACTIVE SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Model 1 Data — strictly matching transcript figures (Total = 240,000)
+            const model1Data = {
+                '1': {
+                    badge: 'الأخت لأم = ضعف الأخ لأب | الشقيقة = 6 أضعاف الأخ لأب',
+                    rows: [
+                        { label: 'الأخت الشقيقة (النصف)', amount: '120,000', pct: 50, barClass: 'bg-emeraldDeep' },
+                        { label: 'الزوجة (الربع)', amount: '60,000', pct: 25, barClass: 'bg-goldAccent' },
+                        { label: 'الأخت لأم (السدس)', amount: '40,000', pct: 16.7, barClass: 'bg-emeraldMid' },
+                        { label: 'الأخ لأب الواحد (الباقي)', amount: '20,000', pct: 8.3, barClass: 'bg-slate-600' }
+                    ]
+                },
+                '3': {
+                    badge: 'الأخت لأم = 6 أضعاف الأخ لأب | الشقيقة = 18 ضعف الأخ لأب',
+                    rows: [
+                        { label: 'الأخت الشقيقة (النصف)', amount: '120,000', pct: 50, barClass: 'bg-emeraldDeep' },
+                        { label: 'الزوجة (الربع)', amount: '60,000', pct: 25, barClass: 'bg-goldAccent' },
+                        { label: 'الأخت لأم (السدس)', amount: '40,000', pct: 16.7, barClass: 'bg-emeraldMid' },
+                        { label: 'نصيب الأخ الواحد من الثلاثة', amount: '6,666', pct: 2.8, barClass: 'bg-slate-600' }
+                    ]
+                },
+                '5': {
+                    badge: 'الأخت لأم = 10 أضعاف الأخ لأب | الشقيقة = 30 ضعف الأخ لأب',
+                    rows: [
+                        { label: 'الأخت الشقيقة (النصف)', amount: '120,000', pct: 50, barClass: 'bg-emeraldDeep' },
+                        { label: 'الزوجة (الربع)', amount: '60,000', pct: 25, barClass: 'bg-goldAccent' },
+                        { label: 'الأخت لأم (السدس)', amount: '40,000', pct: 16.7, barClass: 'bg-emeraldMid' },
+                        { label: 'نصيب الأخ الواحد من الخمسة', amount: '4,000', pct: 1.7, barClass: 'bg-slate-600' }
+                    ]
+                }
+            };
+
+            const m1Container = document.getElementById('m1-bars');
+            const m1Badge = document.getElementById('m1-badge');
+            const m1Buttons = document.querySelectorAll('.m1-btn');
+
+            function renderModel1(key) {
+                const entry = model1Data[key] || model1Data['1'];
+                m1Badge.textContent = entry.badge;
+                m1Container.innerHTML = entry.rows.map(row => `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-1.5">
+                            <span class="text-gray-800">${row.label}</span>
+                            <div class="flex items-center gap-2 tabular-nums">
+                                <span class="text-gray-900 font-black">${row.amount}</span>
+                                <span class="text-gray-500 text-xs font-normal">(${row.pct}%)</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-4 bg-parchment rounded-full overflow-hidden border border-[#e7dfd0]">
+                            <div class="chart-bar-fill h-full ${row.barClass} rounded-full" style="width: ${Math.max(row.pct, 2.5)}%;"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Initialize default state (1 brother)
+            renderModel1('1');
+
+            // Exact class toggle fix for hover:bg-white on Model 1 buttons
+            m1Buttons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    m1Buttons.forEach(b => {
+                        b.classList.remove('active', 'bg-emeraldDeep', 'text-white');
+                        b.classList.add('text-gray-700', 'hover:bg-white');
+                    });
+                    this.classList.add('active', 'bg-emeraldDeep', 'text-white');
+                    this.classList.remove('text-gray-700', 'hover:bg-white');
+                    renderModel1(this.dataset.m1);
+                });
+            });
+
+            // Section Filter Pills
+            const filterPills = document.querySelectorAll('.filter-pill');
+            const sections = document.querySelectorAll('.poster-section');
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', function () {
+                    const target = this.dataset.filter;
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+
+                    sections.forEach(sec => {
+                        if (target === 'all' || sec.id === target) {
+                            sec.classList.remove('hidden-by-filter');
+                        } else {
+                            sec.classList.add('hidden-by-filter');
+                        }
+                    });
+                });
+            });
+
+            // Peer-to-Peer ("النظير بالنظير") Highlight Toggle
+            const togglePeerBtn = document.getElementById('togglePeerBtn');
+            togglePeerBtn.addEventListener('click', function () {
+                const isActive = document.body.classList.toggle('peer-highlight-active');
+                this.setAttribute('aria-pressed', String(isActive));
+                if (isActive) {
+                    this.classList.remove('bg-goldLight', 'text-amber-950');
+                    this.classList.add('bg-goldAccent', 'text-white', 'shadow-md');
+                } else {
+                    this.classList.add('bg-goldLight', 'text-amber-950');
+                    this.classList.remove('bg-goldAccent', 'text-white', 'shadow-md');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
